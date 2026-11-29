@@ -156,6 +156,6 @@ log "Done. The hub is starting."
 echo "  On this machine : http://localhost:${PORT}/setup"
 [ -n "$LAN_IP" ] && echo "  From a tablet   : http://${LAN_IP}:${PORT}/setup"
 echo
-[ -n "$LAN_IP" ] && echo "  POS/KDS/Admin   : http://${LAN_IP}/res/pos  |  http://${LAN_IP}/res/kds  |  http://${LAN_IP}/res/admin"
+[ -n "$LAN_IP" ] && echo "  POS/KDS/Admin   : http://${LAN_IP}/pos  |  http://${LAN_IP}/kitchen  |  http://${LAN_IP}/admin"
 echo
 echo "Open that page, enter your pairing code, and the hub takes over from there."

@@ -460,7 +460,7 @@ Write-Host "Done. The hub is starting." -ForegroundColor Green
 Write-Host "  On this machine : http://localhost:$Port/setup"
 if ($lan) { Write-Host "  From a tablet   : http://$lan`:$Port/setup" }
 Write-Host ""
-if ($lan) { Write-Host "  POS/KDS/Admin   : http://$lan/res/pos  |  http://$lan/res/kds  |  http://$lan/res/admin" }
+if ($lan) { Write-Host "  POS/KDS/Admin   : http://$lan/pos  |  http://$lan/kitchen  |  http://$lan/admin" }
 Write-Host ""
 Write-Host "Open that page, enter your pairing code, and the hub takes over from there."
 Write-Host ""
