@@ -14,6 +14,17 @@ Restaurant OS dashboard.
 
 ---
 
+## The quick way — a ready-made package from the dashboard
+
+In the dashboard open **Hubs → Download hub package**, choose **Windows without
+Docker**, and download. On the hub computer unzip the file and **double-click
+`install.cmd`**. Click **Yes** when Windows asks for permission. That one file
+does everything, and the hub starts already paired — skip Steps 1 and 2 below.
+
+The steps below are for installing by hand with a pairing code.
+
+---
+
 ## Step 1 — Run the installer
 
 1. From **https://github.com/Vahan132/restaurant-os-hub** download
@@ -35,11 +46,8 @@ download `hub-windows.json` and the two `hub-…zip` files. Copy them, together
 with `install-hub-native.bat` and `install-hub-native.ps1`, into one folder on
 the hub computer (a USB stick works) and double-click `install-hub-native.bat`.
 
-### Got a hub package from the dashboard?
-
-If you downloaded a ready-made hub package from the dashboard (Hubs → Add hub),
-put its `.env.edge` file in the same folder as the installer before running it.
-The hub then starts already paired and you can skip Step 2.
+For a dashboard package on a computer without internet, copy those same files
+into the unzipped package folder before double-clicking `install.cmd`.
 
 ---
 
@@ -84,7 +92,12 @@ the hub is running and which version it has. From a terminal you can also run:
 start properly, the hub goes back to the previous one by itself. You can also
 press **Update now** on the Hubs page of the dashboard.
 
-**After a power cut.** The hub starts with Windows — nobody has to sign in. For
+**Restarts and crashes.** The hub starts with Windows — nobody has to sign in.
+If one of its programs stops, it is started again within seconds; if the whole
+hub is ever stopped, Windows starts it again within five minutes. The database
+runs as a Windows service with the same protection.
+
+**After a power cut.** The hub comes back as soon as Windows is running. For
 the computer itself to switch back on when power returns, turn on "restore on AC
 power loss" (the name varies) in the computer's BIOS settings.
 

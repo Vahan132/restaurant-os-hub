@@ -525,7 +525,11 @@ Copy-Item -Path (Join-Path $releaseDir 'hub\root\*') -Destination $InstallDir -F
 Write-Host 'Registering the hub to start with Windows ...'
 $action = New-ScheduledTaskAction -Execute 'powershell.exe' -WorkingDirectory $InstallDir `
   -Argument "-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$InstallDir\hub-run.ps1`""
-$trigger = New-ScheduledTaskTrigger -AtStartup
+# Two triggers: at boot, and a watchdog every 5 minutes. The watchdog does nothing
+# while the hub runs (MultipleInstances IgnoreNew) and starts it again if the
+# launcher itself was ever killed - so the hub survives restarts AND crashes.
+$watchdog = New-ScheduledTaskTrigger -Once -At (Get-Date).Date -RepetitionInterval (New-TimeSpan -Minutes 5)
+$trigger = @((New-ScheduledTaskTrigger -AtStartup), $watchdog)
 $principal = New-ScheduledTaskPrincipal -UserId $localService -LogonType ServiceAccount
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable `
   -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
