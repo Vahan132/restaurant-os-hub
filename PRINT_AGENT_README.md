@@ -11,7 +11,7 @@ Sign in to Windows as the user the till runs under, open PowerShell (not as
 administrator) and run:
 
 ```powershell
-irm https://raw.githubusercontent.com/Vahan132/restaurant-os-hub/main/install-print-agent.ps1 | iex
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/Vahan132/restaurant-os-hub/main/install-print-agent.ps1 | iex
 ```
 
 Or download `install-print-agent.bat`, `install-print-agent.ps1` and

@@ -25,6 +25,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# Old Windows 10 builds default to TLS 1.0, which GitHub refuses. Set TLS 1.2
+# first so every download in this session works.
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $AgentFile = 'artrestos-print-agent.ps1'
 $InstallDir = Join-Path $env:LOCALAPPDATA 'ArtRestOS\PrintAgent'
 $Target = Join-Path $InstallDir $AgentFile
@@ -59,7 +62,6 @@ if ($PSScriptRoot) { $local = Join-Path $PSScriptRoot $AgentFile }
 if ($local -and (Test-Path $local)) {
     Copy-Item -Path $local -Destination $Target -Force
 } else {
-    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     Invoke-WebRequest -Uri "$RawBase/$AgentFile" -OutFile $Target -UseBasicParsing
 }
 

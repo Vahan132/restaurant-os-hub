@@ -7,6 +7,10 @@ once. You don't need to know any commands — just follow the steps.
 You'll need: the hub computer, its power and network cable, and the **pairing
 code** from your Restaurant OS dashboard.
 
+> **Older or small PC?** This guide uses Docker Desktop, which needs Windows 10
+> version 22H2 or newer and virtualization. If the computer can't run it, use
+> **`EDGE_HUB_WINDOWS_NATIVE_GUIDE.md`** instead — the same hub without Docker.
+
 ---
 
 ## Step 1 — Run the hub installer

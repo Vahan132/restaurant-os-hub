@@ -52,6 +52,8 @@ param(
 # non-elevated installer no longer chains into it.
 
 $ErrorActionPreference = 'Stop'
+# Old Windows 10 builds default to TLS 1.0, which GitHub refuses.
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 Set-StrictMode -Version Latest
 
 function Invoke-Native {
